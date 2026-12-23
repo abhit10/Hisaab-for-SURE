@@ -230,6 +230,17 @@ def reset(ws: Scope) -> Dashboard:
     return ws.save(example())
 
 
+@app.get("/api/session")
+def resume(request: Request) -> Dashboard | None:
+    owner = digest(request.cookies.get("hisaab", ""))
+    with db.begin() as conn:
+        conn.exec_driver_sql("BEGIN")
+        row = conn.execute(select(sessions).where(sessions.c.owner == owner)).first()
+        if row and row.expires > time.time():
+            return Workspace(conn, row).view()
+        return None
+
+
 @app.get("/api/dashboard")
 def dashboard(ws: Scope) -> Dashboard:
     return ws.view()
@@ -322,6 +333,11 @@ def undo_check(key: str, ws: Scope) -> Dashboard:
 
 if (dist / "assets").exists():
     app.mount("/assets", StaticFiles(directory=dist / "assets"))
+
+
+@app.get("/payday.png")
+def cover_art():
+    return FileResponse(dist / "payday.png")
 
 
 @app.get("/{path:path}", include_in_schema=False)
