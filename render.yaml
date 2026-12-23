@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: hisaab-credit-planner
+    runtime: python
+    plan: free
+    buildCommand: bash scripts/build.sh
+    startCommand: bash scripts/start.sh
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.9"
+      - key: NODE_VERSION
+        value: "22.20.0"
+      - key: APP_ENV
+        value: production
+      - key: HISAAB_DB
+        value: /tmp/hisaab.sqlite3
