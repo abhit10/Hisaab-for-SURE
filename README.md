@@ -1,5 +1,7 @@
 # Hisaab
 
+**[Open the live demo](https://hisaab-credit-planner.onrender.com/)** · No sign-up required. If the free Render instance is asleep, allow about a minute for it to start.
+
 **Abhit Kunkalkar** · Product Engineer Intern / Full Stack Developer Intern · Sure Financials
 
 > Create a solution that helps users improve their credit score.
