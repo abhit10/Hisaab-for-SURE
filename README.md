@@ -1,6 +1,8 @@
 # Hisaab
 
-**[Open the live demo](https://hisaab-credit-planner.onrender.com/)** · No sign-up required. If the free Render instance is asleep, allow about a minute for it to start.
+**[Open the live demo](https://hisaab-credit-planner.onrender.com/)** · **[View Presentation (PDF)](docs/Hisaab.pdf)**
+
+No sign-up required. If the free Render instance is asleep, allow about a minute for it to start.
 
 **Abhit Kunkalkar** · Product Engineer Intern / Full Stack Developer Intern · Sure Financials
 
